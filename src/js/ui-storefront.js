@@ -92,7 +92,7 @@ function renderPricingComparisonSection(state, publishedCount) {
   const countLabel =
     publishedCount > 0
       ? lang === 'si'
-        ? `පාඨමාලා ${publishedCount}ම සහ ඉදිරි පාඨමාලා`
+        ? `Courses ${publishedCount}ම සහ අලුතින් එන Courses`
         : `All ${publishedCount}+ courses & future updates`
       : t(lang, 'bundlePlanBullet1');
 
@@ -166,7 +166,7 @@ function renderPricingComparisonSection(state, publishedCount) {
           <div class="space-y-5">
             <div class="space-y-2">
               <div class="text-xs font-semibold text-slate-500 leading-normal">
-                ${lang === 'si' ? 'තනි පාඨමාලාව' : 'Single Course'}
+                ${lang === 'si' ? 'Single Course' : 'Single Course'}
               </div>
               <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-[1.48]">
                 ${escapeHtml(t(lang, 'singlePlanTitle'))}
@@ -267,22 +267,22 @@ function renderAllAccessOfferBox(settings, lang, publishedCount, refCode) {
   const countText =
     publishedCount > 0
       ? lang === 'si'
-        ? `පාඨමාලා ${publishedCount}ම`
+        ? `Courses ${publishedCount}ම`
         : `all ${publishedCount} courses`
       : lang === 'si'
-        ? 'සියලුම පාඨමාලා'
+        ? 'හැම Course එකක්ම'
         : 'all courses';
 
   const dynamicSub =
     lang === 'si'
-      ? `තනි පාඨමාලාවක් ${currency} ${settings.singlePrice.toLocaleString()} වෙනුවට, ජීවිත කාලයටම ${countText} ${currency} ${settings.bundlePrice.toLocaleString()} කට.`
+      ? `එක Course එකක් ${currency} ${settings.singlePrice.toLocaleString()} වෙනුවට, Lifetime ${countText} ${currency} ${settings.bundlePrice.toLocaleString()} කට ගන්න.`
       : `Get lifetime access to ${countText} for ${currency} ${settings.bundlePrice.toLocaleString()} instead of ${currency} ${settings.singlePrice.toLocaleString()} per course.`;
 
   return `
     <section class="${CARD_SURFACE} p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
       <div class="space-y-2">
         <div class="text-xs font-bold text-[#0d9488] tabular-nums">
-          ${currency} ${settings.bundlePrice.toLocaleString()} · ${lang === 'si' ? 'ජීවිත කාලයටම' : 'Lifetime All-Access'}
+          ${currency} ${settings.bundlePrice.toLocaleString()} · ${lang === 'si' ? 'Lifetime All-Access' : 'Lifetime All-Access'}
         </div>
         <h2 class="text-lg sm:text-xl font-bold text-slate-900 leading-[1.45]" style="text-wrap: balance;">
           ${escapeHtml(t(lang, 'offerBottomTitle'))}
@@ -354,7 +354,7 @@ export function renderStorefront(state) {
 
   const heroHighlights =
     lang === 'si'
-      ? ['අඩු ප්‍රාග්ධනයෙන් ආරම්භය', 'පියවරෙන් පියවර සරල මගපෙන්වීම', 'ලාභ ගණනය හා අලෙවි ක්‍රම']
+      ? ['පොඩි ගාණකින් පටන් ගන්න', 'Step-by-Step සරල Guide එක', 'ලාභ ගණනය සහ Sale කරන ක්‍රම']
       : ['Low startup capital', 'Step-by-step home guides', 'Profit math & selling tips'];
 
   return `
@@ -363,7 +363,7 @@ export function renderStorefront(state) {
       <section class="${CARD_SURFACE} p-6 sm:p-10 space-y-6 sm:space-y-7 min-w-0">
         <div class="space-y-4 max-w-3xl min-w-0">
           <div class="text-xs sm:text-[13.5px] font-semibold text-[#0d9488] leading-normal">
-            ${lang === 'si' ? 'ශ්‍රී ලංකාවේ කුඩා ව්‍යාපාර පුහුණු පාඨමාලා' : 'Sri Lankan Small-Business Micro-Courses'}
+            ${lang === 'si' ? 'ශ්‍රී ලංකාවේ Small Business Courses' : 'Sri Lankan Small-Business Micro-Courses'}
           </div>
           <h1 class="text-[22px] sm:text-[34px] font-bold text-slate-900 leading-[1.48] break-words" style="text-wrap: balance;">
             ${escapeHtml(t(lang, 'heroTitle'))}
@@ -416,7 +416,7 @@ export function renderStorefront(state) {
             ${renderSectionHeader({
               title: t(lang, 'freeSectionTitle'),
               subtitle: t(lang, 'freeSectionSub'),
-              meta: lang === 'si' ? `පාඨමාලා ${freeCourses.length}` : `${freeCourses.length} free`,
+              meta: lang === 'si' ? `Free Courses ${freeCourses.length}` : `${freeCourses.length} free`,
             })}
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               ${freeCourses.map((course) => renderCourseCard(course, state)).join('')}
@@ -434,7 +434,7 @@ export function renderStorefront(state) {
           meta:
             publishedCourses.length > 0
               ? lang === 'si'
-                ? `පාඨමාලා ${publishedCourses.length}`
+                ? `Courses ${publishedCourses.length}`
                 : `${publishedCourses.length} courses`
               : '',
         })}
@@ -493,14 +493,14 @@ export function renderStorefront(state) {
             : publishedCourses.length === 0 && visibleComingSoon.length === 0
               ? `<div class="${CARD_SURFACE} p-10 text-center">
                   <p class="text-[15px] text-slate-600 font-medium leading-[1.85]">
-                    ${lang === 'si' ? 'පාඨමාලා ඉක්මනින් මෙහි දිස්වනු ඇත.' : 'Courses will appear here shortly.'}
+                    ${lang === 'si' ? 'Courses ඉක්මනින් මෙතන පෙන්නනවා.' : 'Courses will appear here shortly.'}
                   </p>
                 </div>`
               : filteredCatalog.length === 0 && visibleComingSoon.length === 0
                 ? `<div class="${CARD_SURFACE} p-10 text-center space-y-4">
-                    <p class="text-[15px] text-slate-600 font-medium leading-[1.85]">${lang === 'si' ? 'ඔබ සෙවූ පාඨමාලාව හමු නොවීය.' : 'No matching courses found.'}</p>
+                    <p class="text-[15px] text-slate-600 font-medium leading-[1.85]">${lang === 'si' ? 'ඔබ හොයපු Course එක හම්බුණේ නෑ.' : 'No matching courses found.'}</p>
                     <button data-filter-cat="ALL" class="px-5 h-10 rounded-xl bg-[#0d9488] text-white text-xs font-semibold">
-                      ${lang === 'si' ? 'සියලුම පාඨමාලා පෙන්වන්න' : 'Show All Courses'}
+                      ${lang === 'si' ? 'සියලුම Courses පෙන්වන්න' : 'Show All Courses'}
                     </button>
                   </div>`
                 : filteredCatalog.length > 0
@@ -690,9 +690,7 @@ function renderCourseCard(course, state) {
 
   const statusText =
     status === 'free'
-      ? lang === 'si'
-        ? 'නොමිලේ'
-        : 'Free'
+      ? 'FREE'
       : unlocked
         ? t(lang, 'badgeUnlocked')
         : `${currency} ${(course.price || settings.singlePrice).toLocaleString()}`;
@@ -707,7 +705,7 @@ function renderCourseCard(course, state) {
   const actionLabel =
     status === 'free' || unlocked
       ? lang === 'si'
-        ? 'පාඩම කියවන්න'
+        ? 'දැන් කියවන්න'
         : 'Read Guide'
       : lang === 'si'
         ? 'විස්තර බලන්න'
@@ -962,11 +960,11 @@ export function renderCourseDetail(course, state) {
                            data-course-id="${escapeHtml(course.id)}"
                            class="px-4 min-h-[46px] rounded-xl border border-slate-200 text-slate-600 hover:text-slate-900 hover:bg-slate-50 text-xs font-semibold transition-colors whitespace-nowrap"
                          >
-                           ${lang === 'si' ? 'ඉවත් කරන්න' : 'Undo'}
+                           ${lang === 'si' ? 'Undo' : 'Undo'}
                          </button>
                        </div>`
                     : `<div class="text-[14.5px] text-slate-600 font-medium leading-[1.7]">
-                         ${lang === 'si' ? 'පාඩම කියවා අවසන් නම් පහත බොත්තම ඔබන්න.' : 'Finished reading this guide?'}
+                         ${lang === 'si' ? 'පාඩම කියවලා ඉවර නම් පහත බොත්තම ඔබන්න.' : 'Finished reading this guide?'}
                        </div>
                        <button
                          type="button"
@@ -1007,7 +1005,7 @@ export function renderCourseDetail(course, state) {
                   isSinglePlanMember(state)
                     ? `<div class="pt-3 border-t border-slate-100 flex items-baseline justify-between gap-4 tabular-nums">
                          <div class="text-sm font-semibold text-[#0d9488]">
-                           ${lang === 'si' ? 'සියලුම පාඨමාලා සහ මෙවලම් (Lifetime)' : 'All Courses & Tools (Lifetime)'}
+                           ${lang === 'si' ? 'හැම Course එකක්ම + Business Tools (Lifetime)' : 'All Courses & Tools (Lifetime)'}
                          </div>
                          <div class="text-2xl font-bold text-slate-900 whitespace-nowrap">
                            ${currency} ${settings.bundlePrice.toLocaleString()}/-
@@ -1016,7 +1014,7 @@ export function renderCourseDetail(course, state) {
                     : `<div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100 tabular-nums">
                          <div class="space-y-1">
                            <div class="text-xs font-medium text-slate-500">
-                             ${lang === 'si' ? 'මෙම පාඨමාලාව පමණක්' : 'Single Course'}
+                             ${lang === 'si' ? 'මේ Course එක විතරක්' : 'Single Course'}
                            </div>
                            <div class="text-2xl font-bold text-slate-900">
                              ${currency} ${(course.price || settings.singlePrice).toLocaleString()}/-
@@ -1024,7 +1022,7 @@ export function renderCourseDetail(course, state) {
                          </div>
                          <div class="space-y-1 sm:pl-4 sm:border-l border-slate-100">
                            <div class="text-xs font-bold text-[#0d9488]">
-                             ${lang === 'si' ? 'සියලුම පාඨමාලා (Lifetime)' : 'All Courses (Lifetime)'}
+                             ${lang === 'si' ? 'සියලුම Courses (Lifetime)' : 'All Courses (Lifetime)'}
                            </div>
                            <div class="text-2xl font-bold text-slate-900">
                              ${currency} ${settings.bundlePrice.toLocaleString()}/-

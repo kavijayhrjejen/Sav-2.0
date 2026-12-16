@@ -80,7 +80,7 @@ export function renderToolsPage(state, toolsUi) {
       <div id="tools-upgrade-card" class="bg-white rounded-2xl border-2 border-[#2EC4B6] shadow-[0_3px_12px_rgba(15,23,42,0.06)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 min-w-0">
         <div class="space-y-3 max-w-xl min-w-0">
           <div class="text-xs font-bold text-[#0d9488] leading-normal tabular-nums">
-            ${currency} ${bundlePriceText} · ${lang === 'si' ? 'ජීවිත කාලයටම' : 'Lifetime All-Access'}
+            ${currency} ${bundlePriceText} · Lifetime All-Access
           </div>
           <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-[1.5] break-words" style="text-wrap: balance;">
             ${escapeHtml(t(lang, 'toolsUnlockTitle'))}
@@ -709,10 +709,10 @@ export function renderAccountModal(root, state, callbacks) {
   const isBundleMember = studentSession.plan === 'bundle' || studentSession.plan === 'all';
   const planText = isBundleMember
     ? lang === 'si'
-      ? 'All-Access සියලුම පාඨමාලා'
+      ? 'All-Access (සියලුම Courses)'
       : 'All-Access Lifetime Plan'
     : lang === 'si'
-      ? 'තනි පාඨමාලා පැකේජය'
+      ? 'Single Course Package'
       : 'Single Course Plan';
 
   root.innerHTML = `
@@ -739,11 +739,11 @@ export function renderAccountModal(root, state, callbacks) {
 
         <div class="divide-y divide-slate-100 border-y border-slate-100 text-sm">
           <div class="py-3 flex items-center justify-between gap-2">
-            <span class="text-slate-500">${lang === 'si' ? 'පැකේජය' : 'Plan'}</span>
+            <span class="text-slate-500">${lang === 'si' ? 'Package එක' : 'Plan'}</span>
             <span class="font-semibold text-slate-900">${escapeHtml(planText)}</span>
           </div>
           <div class="py-3 flex items-center justify-between tabular-nums">
-            <span class="text-slate-500">${lang === 'si' ? 'අවසන් කළ පාඨමාලා' : 'Completed Courses'}</span>
+            <span class="text-slate-500">${lang === 'si' ? 'අවසන් කළ Courses' : 'Completed Courses'}</span>
             <span class="font-bold text-emerald-700">${completedCourseIds.length}${publishedCount > 0 ? ` / ${publishedCount}` : ''}</span>
           </div>
         </div>

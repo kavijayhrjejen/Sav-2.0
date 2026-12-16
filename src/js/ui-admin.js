@@ -241,10 +241,10 @@ export function renderAdminDashboard(adminState, appState) {
       <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 flex flex-col xl:flex-row xl:items-center justify-between gap-4 min-w-0">
         <div class="min-w-0">
           <h1 class="text-lg sm:text-xl font-extrabold text-slate-900 break-words">
-            ${lang === 'si' ? 'පරිපාලක සහ කාර්ය මණ්ඩල පුවරුව' : 'Admin & Operations Console'}
+            ${lang === 'si' ? 'Admin Panel' : 'Admin & Operations Console'}
           </h1>
           <p class="text-xs text-slate-500 mt-0.5 break-words">
-            ${lang === 'si' ? 'පාඨමාලා, සිසුන්, පාරිභෝගික අදහස් සහ වෙබ් සැකසුම් කළමනාකරණය' : 'Manage courses, students, customer reviews, and site branding'}
+            ${lang === 'si' ? 'Courses, Students, Reviews සහ Site Settings manage කරන්න' : 'Manage courses, students, customer reviews, and site branding'}
           </p>
         </div>
         <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-stretch sm:items-center gap-2 w-full xl:w-auto min-w-0">

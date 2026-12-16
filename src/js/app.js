@@ -204,7 +204,7 @@ function renderShellLabels() {
   // Mobile 4-tab bottom nav labels + active state highlight
   setText('mob-lbl-home', t(lang, 'navHome'));
   setText('mob-lbl-free', t(lang, 'navFree'));
-  setText('mob-lbl-tools', t(lang, 'navTools'));
+  setText('mob-lbl-tools', t(lang, 'mobNavTools'));
   setText('mob-lbl-account', state.isAdmin ? t(lang, 'navAdmin') : t(lang, 'navAccount'));
 
   const setMobActive = (id, active) => {
@@ -481,10 +481,10 @@ function bindStorefrontEvents(container) {
       showToast(
         hasAllAccess
           ? state.lang === 'si'
-            ? 'පාඨමාලාව සාර්ථකව අවසන් කළා! දැන් ඔබට සහතිකය ලබාගත හැකිය.'
+            ? 'Course එක අවසන් කළා! දැන් Certificate එක Download කරගන්න පුළුවන්.'
             : 'Course marked as completed! You can now download your certificate.'
           : state.lang === 'si'
-            ? 'පාඨමාලාව සාර්ථකව අවසන් කළා!'
+            ? 'Course එක අවසන් කළා!'
             : 'Course marked as completed!'
       );
     }
@@ -514,7 +514,7 @@ function openCertificateModal(course) {
     onDownloaded: () => {
       showToast(
         state.lang === 'si'
-          ? 'ඔබේ සහතිකය සාර්ථකව බාගත විය!'
+          ? 'ඔබේ Certificate එක Download වුණා!'
           : 'Your PNG certificate has been downloaded!'
       );
     },
@@ -539,7 +539,7 @@ function openAccountModal() {
       state.studentSession = null;
       if (state.view === 'admin') state.view = 'home';
       renderMainContent();
-      showToast(state.lang === 'si' ? 'ගිණුමෙන් ඉවත් විය.' : 'Signed out.');
+      showToast(state.lang === 'si' ? 'Account එකෙන් Logout වුණා.' : 'Signed out.');
     },
   });
 }
@@ -687,7 +687,7 @@ function renderAuthModal() {
         state.view = 'admin';
         closeAuthModal();
         renderMainContent();
-        showToast(lang === 'si' ? 'පරිපාලක ගිණුමට සාර්ථකව පිවිසුණා!' : 'Signed in to Admin Console!');
+        showToast(lang === 'si' ? 'Admin Panel එකට Login වුණා!' : 'Signed in to Admin Console!');
       } else {
         const result = await loginStudentWithPhone(norm.cleanPhone);
         if (!result.ok) {
@@ -715,7 +715,7 @@ function renderAuthModal() {
         state.studentSession = result.session;
         closeAuthModal();
         renderMainContent();
-        showToast(lang === 'si' ? 'ඔබේ පාඨමාලා සියල්ල විවෘතයි!' : 'Course access unlocked!');
+        showToast(lang === 'si' ? 'ඔබේ Courses ඔක්කොම Unlock වුණා!' : 'Course access unlocked!');
       }
     } catch {
       errBox.textContent = norm.isAdminNumber ? t(lang, 'errAdminAuth') : t(lang, 'errNotFound');
@@ -796,7 +796,7 @@ function initGlobalShellBindings() {
     state.studentSession = null;
     if (state.view === 'admin') state.view = 'home';
     renderMainContent();
-    showToast(state.lang === 'si' ? 'ගිණුමෙන් ඉවත් විය.' : 'Signed out.');
+    showToast(state.lang === 'si' ? 'Account එකෙන් Logout වුණා.' : 'Signed out.');
   });
 
   // Mobile App Bottom Bar Navigation
