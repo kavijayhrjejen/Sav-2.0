@@ -1,0 +1,8 @@
+{
+  "name": "Remix Saviya Academy — Home Business Micro-Courses",
+  "description": "Bilingual Sinhala \u0026 English Sri Lankan home-business micro-course platform with Firebase Firestore, Phone-Only Single-Device Access, and Admin Dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

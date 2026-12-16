@@ -1,0 +1,286 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all unmatched paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // -------------------------------------------------------------------------
+    // Primitive Helpers
+    // -------------------------------------------------------------------------
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidPhoneId(phoneId) {
+      return phoneId is string && phoneId.size() == 9 && phoneId.matches('^7[0-9]{8}$');
+    }
+
+    // Admin authentication gate:
+    // 1. Admin signing in via Firebase Auth Email/Password as 0777101011@admin.local
+    // 2. Project owner Google account with verified email
+    // 3. Explicit /admins/{uid} document if provisioned
+    function isAdmin() {
+      return isSignedIn() && (
+        (
+          request.auth.token.email == '0777101011@admin.local' &&
+          request.auth.token.firebase.sign_in_provider == 'password'
+        ) ||
+        (
+          request.auth.token.email == '101011kavi@gmail.com' &&
+          request.auth.token.email_verified == true
+        ) ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isActiveEmployee() {
+      return isSignedIn() &&
+        request.auth.token.email_verified == true &&
+        exists(/databases/$(database)/documents/employees/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/employees/$(request.auth.uid)).data.active == true;
+    }
+
+    function canManageCourses() {
+      return isAdmin() || (
+        isActiveEmployee() &&
+        get(/databases/$(database)/documents/employees/$(request.auth.uid)).data.canEditCourses == true
+      );
+    }
+
+    function canManageUsers() {
+      return isAdmin() || (
+        isActiveEmployee() &&
+        get(/databases/$(database)/documents/employees/$(request.auth.uid)).data.canManageUsers == true
+      );
+    }
+
+    // -------------------------------------------------------------------------
+    // Validation Blueprints
+    // -------------------------------------------------------------------------
+    function isValidCourse(data) {
+      return data.keys().hasAll([
+        'order', 'titleSi', 'titleEn', 'category', 'categorySi',
+        'initialCostSi', 'initialCostEn', 'monthlyIncomeSi', 'monthlyIncomeEn',
+        'isFree', 'price'
+      ]) &&
+      data.keys().hasOnly([
+        'order', 'titleSi', 'titleEn', 'category', 'categorySi',
+        'initialCostSi', 'initialCostEn', 'monthlyIncomeSi', 'monthlyIncomeEn',
+        'isFree', 'status', 'price', 'icon', 'accentColor', 'thumbnail',
+        'curiosityHooksSi', 'curiosityHooksEn',
+        'previewLessonSi', 'previewLessonEn',
+        'fullContentSi', 'fullContentEn',
+        'relatedCourseIds', 'updatedAt'
+      ]) &&
+      data.order is number && data.order >= 1 && data.order <= 500 &&
+      data.titleSi is string && data.titleSi.size() >= 1 && data.titleSi.size() <= 200 &&
+      data.titleEn is string && data.titleEn.size() >= 1 && data.titleEn.size() <= 200 &&
+      data.category is string && data.category.size() >= 1 && data.category.size() <= 60 &&
+      data.categorySi is string && data.categorySi.size() >= 1 && data.categorySi.size() <= 60 &&
+      data.initialCostSi is string && data.initialCostSi.size() >= 1 && data.initialCostSi.size() <= 100 &&
+      data.initialCostEn is string && data.initialCostEn.size() >= 1 && data.initialCostEn.size() <= 100 &&
+      data.monthlyIncomeSi is string && data.monthlyIncomeSi.size() >= 1 && data.monthlyIncomeSi.size() <= 100 &&
+      data.monthlyIncomeEn is string && data.monthlyIncomeEn.size() >= 1 && data.monthlyIncomeEn.size() <= 100 &&
+      data.isFree is bool &&
+      (!('status' in data) || data.status in ['free', 'paid', 'coming_soon']) &&
+      data.price is number && data.price >= 0 && data.price <= 100000 &&
+      (!('icon' in data) || (data.icon is string && data.icon.size() <= 40)) &&
+      (!('accentColor' in data) || (data.accentColor is string && data.accentColor.size() <= 20)) &&
+      (!('thumbnail' in data) || (data.thumbnail is string && data.thumbnail.size() <= 150000)) &&
+      (!('curiosityHooksSi' in data) || (data.curiosityHooksSi is list && data.curiosityHooksSi.size() <= 10 && (data.curiosityHooksSi.size() == 0 || data.curiosityHooksSi[0] is string))) &&
+      (!('curiosityHooksEn' in data) || (data.curiosityHooksEn is list && data.curiosityHooksEn.size() <= 10 && (data.curiosityHooksEn.size() == 0 || data.curiosityHooksEn[0] is string))) &&
+      (!('previewLessonSi' in data) || (data.previewLessonSi is string && data.previewLessonSi.size() <= 4000)) &&
+      (!('previewLessonEn' in data) || (data.previewLessonEn is string && data.previewLessonEn.size() <= 4000)) &&
+      (!('fullContentSi' in data) || (data.fullContentSi is string && data.fullContentSi.size() <= 60000)) &&
+      (!('fullContentEn' in data) || (data.fullContentEn is string && data.fullContentEn.size() <= 60000)) &&
+      (!('relatedCourseIds' in data) || (data.relatedCourseIds is list && data.relatedCourseIds.size() <= 5 && (data.relatedCourseIds.size() == 0 || data.relatedCourseIds[0] is string))) &&
+      (!('updatedAt' in data) || data.updatedAt is timestamp || (data.updatedAt is string && data.updatedAt.size() <= 40));
+    }
+
+    function isValidUserAccess(data, phoneId) {
+      return data.keys().hasAll(['phone', 'plan', 'active', 'amountPaid']) &&
+        data.keys().hasOnly([
+          'phone', 'name', 'plan', 'unlockedCourses', 'active',
+          'deviceId', 'amountPaid', 'createdAt', 'updatedAt', 'lastLoginAt'
+        ]) &&
+        data.phone is string && data.phone == phoneId && isValidPhoneId(data.phone) &&
+        (!('name' in data) || (data.name is string && data.name.size() <= 120)) &&
+        data.plan in ['single', 'bundle', 'all'] &&
+        (!('unlockedCourses' in data) || (data.unlockedCourses is list && data.unlockedCourses.size() <= 25 && (data.unlockedCourses.size() == 0 || data.unlockedCourses[0] is string))) &&
+        data.active is bool &&
+        (!('deviceId' in data) || data.deviceId == null || (data.deviceId is string && data.deviceId.size() >= 4 && data.deviceId.size() <= 128)) &&
+        data.amountPaid is number && data.amountPaid >= 0 && data.amountPaid <= 100000 &&
+        (!('createdAt' in data) || data.createdAt is timestamp) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp) &&
+        (!('lastLoginAt' in data) || data.lastLoginAt == null || data.lastLoginAt is timestamp);
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll(['whatsappNumber', 'singlePrice', 'threePackPrice', 'bundlePrice']) &&
+        data.keys().hasOnly([
+          'siteNameSi', 'siteNameEn', 'siteLogoUrl', 'faviconUrl',
+          'whatsappNumber', 'singlePrice', 'threePackPrice',
+          'bundlePrice', 'affiliateCommissionPercent', 'promoSlotsRemaining',
+          'categories', 'updatedAt'
+        ]) &&
+        (!('siteNameSi' in data) || (data.siteNameSi is string && data.siteNameSi.size() <= 120)) &&
+        (!('siteNameEn' in data) || (data.siteNameEn is string && data.siteNameEn.size() <= 120)) &&
+        (!('siteLogoUrl' in data) || (data.siteLogoUrl is string && data.siteLogoUrl.size() <= 150000)) &&
+        (!('faviconUrl' in data) || (data.faviconUrl is string && data.faviconUrl.size() <= 60000)) &&
+        data.whatsappNumber is string && data.whatsappNumber.size() >= 9 && data.whatsappNumber.size() <= 15 && data.whatsappNumber.matches('^[0-9]{9,15}$') &&
+        data.singlePrice is number && data.singlePrice >= 0 && data.singlePrice <= 100000 &&
+        data.threePackPrice is number && data.threePackPrice >= 0 && data.threePackPrice <= 100000 &&
+        data.bundlePrice is number && data.bundlePrice >= 0 && data.bundlePrice <= 100000 &&
+        (!('affiliateCommissionPercent' in data) || (data.affiliateCommissionPercent is number && data.affiliateCommissionPercent >= 0 && data.affiliateCommissionPercent <= 100)) &&
+        (!('promoSlotsRemaining' in data) || (data.promoSlotsRemaining is number && data.promoSlotsRemaining >= 0 && data.promoSlotsRemaining <= 999)) &&
+        (!('categories' in data) || (data.categories is list && data.categories.size() <= 40)) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidReview(data) {
+      return data.keys().hasAll(['imageUrl']) &&
+        data.keys().hasOnly(['imageUrl', 'caption', 'createdAt']) &&
+        data.imageUrl is string && data.imageUrl.size() >= 1 && data.imageUrl.size() <= 250000 &&
+        (!('caption' in data) || (data.caption is string && data.caption.size() <= 240)) &&
+        (!('createdAt' in data) || data.createdAt is timestamp);
+    }
+
+    function isValidEmployee(data) {
+      return data.keys().hasAll(['name', 'contact', 'role', 'active']) &&
+        data.keys().hasOnly(['name', 'contact', 'email', 'role', 'canEditCourses', 'canManageUsers', 'active', 'createdAt', 'updatedAt']) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.contact is string && data.contact.size() >= 1 && data.contact.size() <= 120 &&
+        (!('email' in data) || (data.email is string && data.email.size() <= 160)) &&
+        data.role in ['Customer Support', 'Content Editor', 'Manager'] &&
+        (!('canEditCourses' in data) || data.canEditCourses is bool) &&
+        (!('canManageUsers' in data) || data.canManageUsers is bool) &&
+        data.active is bool &&
+        (!('createdAt' in data) || data.createdAt is timestamp) &&
+        (!('updatedAt' in data) || data.updatedAt is timestamp);
+    }
+
+    function isValidCashbookEntry(data) {
+      return data.keys().hasAll(['date', 'type', 'note', 'amount']) &&
+        data.keys().hasOnly(['date', 'type', 'note', 'amount', 'createdAtMs', 'createdAt']) &&
+        data.date is string && data.date.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.type in ['income', 'expense'] &&
+        data.note is string && data.note.size() >= 1 && data.note.size() <= 160 &&
+        data.amount is number && data.amount > 0 && data.amount <= 100000000 &&
+        (!('createdAtMs' in data) || data.createdAtMs is number) &&
+        (!('createdAt' in data) || data.createdAt is timestamp);
+    }
+
+    // -------------------------------------------------------------------------
+    // Collection Rules
+    // -------------------------------------------------------------------------
+
+    // Courses catalog: public read for storefront & free lessons, admin/editor write
+    match /courses/{courseId} {
+      allow get: if isValidId(courseId);
+      allow list: if true;
+      allow create: if isValidId(courseId) && canManageCourses() && isValidCourse(incoming());
+      allow update: if isValidId(courseId) && canManageCourses() && isValidCourse(incoming());
+      allow delete: if isValidId(courseId) && canManageCourses();
+    }
+
+    // Storefront settings (branding, WhatsApp number, pricing, affiliate commission)
+    match /settings/{settingId} {
+      allow get: if isValidId(settingId);
+      allow list: if true;
+      allow create: if isValidId(settingId) && isAdmin() && isValidSettings(incoming());
+      allow update: if isValidId(settingId) && isAdmin() && isValidSettings(incoming());
+      allow delete: if false;
+    }
+
+    // Customer review screenshots: public read, admin/editor upload & delete
+    match /reviews/{reviewId} {
+      allow get: if isValidId(reviewId);
+      allow list: if true;
+      allow create: if isValidId(reviewId) && canManageCourses() && isValidReview(incoming());
+      allow update: if isValidId(reviewId) && canManageCourses() && isValidReview(incoming());
+      allow delete: if isValidId(reviewId) && canManageCourses();
+    }
+
+    // Paid students: NO public list!
+    // Exact-phone get for phone-only login verification, and strict first-time deviceId bind.
+    match /users/{phoneId} {
+      allow get: if isValidPhoneId(phoneId);
+      allow list: if canManageUsers();
+      allow create: if isValidPhoneId(phoneId) && canManageUsers() && isValidUserAccess(incoming(), phoneId) && incoming().createdAt == request.time;
+      allow update: if isValidPhoneId(phoneId) && (
+        (
+          canManageUsers() &&
+          isValidUserAccess(incoming(), phoneId) &&
+          (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt)
+        ) ||
+        (
+          existing().active == true &&
+          (!('deviceId' in existing()) || existing().deviceId == null || existing().deviceId == '') &&
+          incoming().deviceId is string &&
+          incoming().deviceId.size() >= 4 &&
+          incoming().deviceId.size() <= 128 &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['deviceId', 'lastLoginAt', 'updatedAt']) &&
+          incoming().updatedAt == request.time &&
+          incoming().lastLoginAt == request.time
+        )
+      );
+      allow delete: if isValidPhoneId(phoneId) && canManageUsers();
+
+      // Member Simple Daily Cashbook entries (saved per user under users/{cleanPhone}/cashbook)
+      match /cashbook/{entryId} {
+        allow get, list: if isValidPhoneId(phoneId) && (
+          canManageUsers() ||
+          (
+            exists(/databases/$(database)/documents/users/$(phoneId)) &&
+            get(/databases/$(database)/documents/users/$(phoneId)).data.active == true
+          )
+        );
+        allow create, update: if isValidPhoneId(phoneId) && isValidId(entryId) && isValidCashbookEntry(incoming()) && (
+          canManageUsers() ||
+          (
+            exists(/databases/$(database)/documents/users/$(phoneId)) &&
+            get(/databases/$(database)/documents/users/$(phoneId)).data.active == true &&
+            get(/databases/$(database)/documents/users/$(phoneId)).data.plan in ['bundle', 'all']
+          )
+        );
+        allow delete: if isValidPhoneId(phoneId) && isValidId(entryId) && (
+          canManageUsers() ||
+          (
+            exists(/databases/$(database)/documents/users/$(phoneId)) &&
+            get(/databases/$(database)/documents/users/$(phoneId)).data.active == true &&
+            get(/databases/$(database)/documents/users/$(phoneId)).data.plan in ['bundle', 'all']
+          )
+        );
+      }
+    }
+
+    // Employees roster: strictly admin-only read/write (or self-get for active employee)
+    match /employees/{employeeId} {
+      allow get: if isValidId(employeeId) && (isAdmin() || (isSignedIn() && request.auth.uid == employeeId));
+      allow list: if isAdmin();
+      allow create: if isValidId(employeeId) && isAdmin() && isValidEmployee(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(employeeId) && isAdmin() && isValidEmployee(incoming()) && incoming().createdAt == existing().createdAt && incoming().updatedAt == request.time;
+      allow delete: if isValidId(employeeId) && isAdmin();
+    }
+
+    // Optional admin role markers
+    match /admins/{adminId} {
+      allow get: if isSignedIn() && request.auth.uid == adminId;
+      allow list, write: if false;
+    }
+  }
+}

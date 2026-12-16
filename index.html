@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="si">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Saviya Academy — Small Business & Side-Hustle Micro-Courses</title>
+    <meta
+      name="description"
+      content="Practical Sinhala & English small business and self-employment micro-courses to help anyone start earning extra monthly income from home."
+    />
+    <meta property="og:title" content="Saviya Academy — Small Business Micro-Courses" />
+    <meta
+      property="og:description"
+      content="Practical Sinhala & English small business and self-employment micro-courses to help anyone start earning extra monthly income from home."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      id="dynamic-favicon"
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232EC4B6'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='34' font-family='sans-serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E"
+    />
+    <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+
+    <!-- Google Fonts: Noto Sans Sinhala, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', '"Noto Sans Sinhala"', 'sans-serif'],
+            },
+            colors: {
+              canvas: '#F1F5F9',
+              mint: '#2EC4B6',
+              coral: '#FF4D6D',
+              amberwarm: '#FFBE0B',
+              royal: '#3A86FF',
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html,
+      body {
+        overflow-x: hidden;
+        max-width: 100%;
+      }
+      body {
+        background-color: #F1F5F9;
+        font-family: 'Plus Jakarta Sans', 'Noto Sans Sinhala', sans-serif;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+      }
+      /* Sinhala-first optical typography tuning: prevents pillam/glyph crowding */
+      html[lang='si'] body {
+        font-family: 'Noto Sans Sinhala', 'Plus Jakarta Sans', sans-serif;
+        letter-spacing: 0.005em;
+        word-spacing: 0.03em;
+      }
+      html[lang='si'] h1,
+      html[lang='si'] h2,
+      html[lang='si'] h3,
+      html[lang='si'] h4 {
+        letter-spacing: 0 !important;
+        line-height: 1.48 !important;
+      }
+      html[lang='si'] p,
+      html[lang='si'] li {
+        line-height: 1.85;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .lesson-html-content {
+        color: #334155;
+        font-size: 15.5px;
+        line-height: 1.95;
+        word-break: break-word;
+      }
+      .lesson-html-content > :first-child {
+        margin-top: 0;
+      }
+      .lesson-html-content > :last-child {
+        margin-bottom: 0;
+      }
+      .lesson-html-content h1 {
+        font-size: 1.375rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 2rem 0 0.9rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid #e2e8f0;
+        line-height: 1.45;
+      }
+      .lesson-html-content h2 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 1.85rem 0 0.8rem;
+        padding-top: 1.15rem;
+        border-top: 1px solid #e2e8f0;
+        line-height: 1.48;
+      }
+      .lesson-html-content h3 {
+        font-size: 1.075rem;
+        font-weight: 700;
+        color: #0f172a;
+        margin: 1.5rem 0 0.65rem;
+        line-height: 1.5;
+      }
+      .lesson-html-content h4 {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1e293b;
+        margin: 1.2rem 0 0.5rem;
+        line-height: 1.5;
+      }
+      .lesson-html-content h1:first-child,
+      .lesson-html-content h2:first-child {
+        border-top: 0;
+        padding-top: 0;
+        margin-top: 0;
+      }
+      .lesson-html-content p {
+        margin: 0.95rem 0;
+      }
+      .lesson-html-content ul {
+        list-style-type: disc;
+        padding-left: 1.4rem;
+        margin: 1rem 0;
+      }
+      .lesson-html-content ol {
+        list-style-type: decimal;
+        padding-left: 1.4rem;
+        margin: 1rem 0;
+      }
+      .lesson-html-content li {
+        margin: 0.6rem 0;
+        line-height: 1.88;
+      }
+      .lesson-html-content strong,
+      .lesson-html-content b {
+        font-weight: 700;
+        color: #0f172a;
+      }
+      .lesson-html-content a {
+        color: #0d9488;
+        text-decoration: underline;
+        font-weight: 600;
+      }
+      .lesson-html-content blockquote {
+        border: 1px solid #e2e8f0;
+        background-color: #f8fafc;
+        padding: 1rem 1.15rem;
+        margin: 1.25rem 0;
+        border-radius: 0.875rem;
+        color: #334155;
+      }
+      .lesson-html-content hr {
+        border: 0;
+        border-top: 1px solid #e2e8f0;
+        margin: 1.75rem 0;
+      }
+      .lesson-html-content img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 0.875rem;
+        margin: 1.25rem 0;
+      }
+      .lesson-html-content table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        border-collapse: collapse;
+        margin: 1.25rem 0;
+        font-size: 0.9rem;
+      }
+      .lesson-html-content th,
+      .lesson-html-content td {
+        border: 1px solid #e2e8f0;
+        padding: 0.65rem 0.85rem;
+        text-align: left;
+        line-height: 1.65;
+      }
+      .lesson-html-content th {
+        background-color: #f8fafc;
+        font-weight: 700;
+        color: #0f172a;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-[#F1F5F9] text-slate-900 antialiased min-h-screen flex flex-col overflow-x-hidden">
+    <!-- Clean 3-Zone Top Header -->
+    <header class="bg-white/95 backdrop-blur-sm border-b border-slate-200/90 sticky top-0 z-20 px-4 sm:px-6 h-14 flex items-center">
+      <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-3 sm:gap-8 min-w-0">
+        <!-- Zone 1: Site Logo & Site Name -->
+        <a
+          href="#top"
+          id="header-brand-link"
+          class="inline-flex items-center gap-2.5 text-slate-900 min-w-0 shrink"
+        >
+          <span id="header-brand-logo-wrap" class="w-8 h-8 rounded-xl bg-[#2EC4B6] text-white flex items-center justify-center font-bold text-sm overflow-hidden shrink-0">
+            ස
+          </span>
+          <span id="header-brand-title" class="text-[15px] sm:text-lg font-bold truncate whitespace-nowrap">
+            සවිය ඇකඩමි
+          </span>
+        </a>
+
+        <!-- Zone 2: Clean Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+          <button
+            type="button"
+            id="nav-link-home"
+            class="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 py-1"
+          >
+            මුල් පිටුව
+          </button>
+          <button
+            type="button"
+            id="nav-link-packages"
+            class="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 py-1"
+          >
+            පැකේජ
+          </button>
+          <button
+            type="button"
+            id="nav-link-tools"
+            class="hover:text-slate-900 transition-colors whitespace-nowrap shrink-0 py-1"
+          >
+            මෙවලම්
+          </button>
+        </nav>
+
+        <!-- Zone 3: Language Toggle & Login / Account / Sign Out -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="lang-toggle-btn"
+            aria-label="Switch Language"
+            class="h-9 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+          >
+            <span class="sm:hidden">සි/EN</span>
+            <span id="lang-toggle-label" class="hidden sm:inline">සිංහල | EN</span>
+          </button>
+
+          <button
+            id="header-admin-btn"
+            class="hidden h-9 px-3.5 rounded-xl bg-[#3A86FF] text-white text-xs font-semibold whitespace-nowrap shrink-0 hover:bg-blue-600 transition-colors items-center"
+          >
+            Admin
+          </button>
+
+          <span
+            id="header-bundle-badge"
+            class="hidden items-center text-xs font-semibold text-emerald-700 whitespace-nowrap shrink-0"
+          >
+            All-Access Active
+          </span>
+
+          <button
+            id="header-auth-btn"
+            aria-label="Sign In"
+            class="inline-flex items-center justify-center gap-1.5 h-9 px-3 sm:px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold whitespace-nowrap shrink-0 transition-colors"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>
+            <span id="header-auth-label" class="hidden sm:inline">පිවිසෙන්න</span>
+          </button>
+
+          <button
+            id="header-logout-btn"
+            aria-label="Sign Out"
+            class="hidden items-center justify-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-xl border border-rose-200/80 sm:border-transparent bg-rose-50/70 sm:bg-transparent text-xs font-semibold text-rose-600 hover:bg-rose-50 whitespace-nowrap shrink-0 transition-colors"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <span id="header-logout-label" class="hidden sm:inline">ඉවත් වන්න</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Viewport -->
+    <main id="main-viewport" class="flex-1 max-w-6xl w-full min-w-0 mx-auto px-3 sm:px-6 py-4 sm:py-8 pb-28 md:pb-14 overflow-x-hidden"></main>
+
+    <!-- Clean Footer -->
+    <footer id="site-footer" class="bg-white border-t border-slate-200/90 px-4 sm:px-6 py-7 pb-28 md:pb-10">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs sm:text-sm text-slate-500">
+        <div class="flex items-center gap-2.5 text-slate-900 font-bold">
+          <span id="footer-brand-logo-wrap" class="w-7 h-7 rounded-lg bg-[#2EC4B6] text-white flex items-center justify-center font-bold text-xs overflow-hidden shrink-0">
+            ස
+          </span>
+          <span id="footer-brand-title">සවිය ඇකඩමි</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5 font-medium">
+          <button type="button" id="footer-link-home" class="hover:text-slate-900 transition-colors whitespace-nowrap">මුල් පිටුව</button>
+          <button type="button" id="footer-link-packages" class="hover:text-slate-900 transition-colors whitespace-nowrap">පැකේජ</button>
+          <button type="button" id="footer-link-tools" class="hover:text-slate-900 transition-colors whitespace-nowrap">මෙවලම්</button>
+          <a id="footer-whatsapp-link" href="https://wa.me/94777101011" target="_blank" rel="noopener noreferrer" class="text-emerald-700 font-semibold hover:underline whitespace-nowrap">
+            WhatsApp Support
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile App Bottom Navigation (< 768px) -->
+    <nav
+      class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-sm border-t border-slate-200 h-14 px-2 grid grid-cols-4 items-center"
+      aria-label="Mobile Bottom Navigation"
+    >
+      <button id="mob-btn-home" class="flex flex-col items-center justify-center gap-0.5 text-slate-600 hover:text-[#0d9488] h-full transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z"/></svg>
+        <span id="mob-lbl-home" class="text-[11px] font-semibold leading-none mt-0.5">මුල් පිටුව</span>
+      </button>
+      <button id="mob-btn-free" class="flex flex-col items-center justify-center gap-0.5 text-slate-600 hover:text-[#0d9488] h-full transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5V5a2 2 0 0 1 2-2h14v17H6.5a2.5 2.5 0 0 0-2.5 2.5Z"/></svg>
+        <span id="mob-lbl-free" class="text-[11px] font-semibold leading-none mt-0.5">නොමිලේ</span>
+      </button>
+      <button id="mob-btn-tools" class="flex flex-col items-center justify-center gap-0.5 text-slate-600 hover:text-[#0d9488] h-full transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path stroke-linecap="round" d="M8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/></svg>
+        <span id="mob-lbl-tools" class="text-[11px] font-semibold leading-none mt-0.5">මෙවලම්</span>
+      </button>
+      <button id="mob-btn-account" class="flex flex-col items-center justify-center gap-0.5 text-slate-600 hover:text-[#0d9488] h-full transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2m7-10a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg>
+        <span id="mob-lbl-account" class="text-[11px] font-semibold leading-none mt-0.5">ගිණුම</span>
+      </button>
+    </nav>
+
+    <!-- Floating WhatsApp Support Button (positioned cleanly above mobile bottom bar) -->
+    <a
+      id="floating-whatsapp-btn"
+      href="https://wa.me/94777101011"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp Support"
+      class="fixed bottom-[68px] md:bottom-5 right-3.5 md:right-6 z-30 inline-flex items-center gap-2 px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-950/15 text-xs sm:text-sm font-semibold transition-transform hover:scale-[1.03] whitespace-nowrap"
+    >
+      <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.75 14.11c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.91-1.26-4.81-4.21-4.96-4.4-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.01-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.83 2.02.9 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.15.17-.31.38-.44.51-.14.15-.3.31-.13.6.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.73-.85.92-1.14.19-.29.39-.24.66-.14.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.69-.17 1.37Z"/></svg>
+      <span id="floating-whatsapp-label">WhatsApp උදව්</span>
+    </a>
+
+    <!-- Modals & Toast Containers -->
+    <div id="modal-root"></div>
+    <div id="toast-root" class="fixed bottom-32 md:bottom-20 left-4 right-4 sm:left-auto sm:right-6 z-40 flex flex-col items-end gap-2 pointer-events-none"></div>
+
+    <!-- Pure Vanilla ES6 Module Entry -->
+    <script type="module" src="/src/js/app.js"></script>
+  </body>
+</html>
