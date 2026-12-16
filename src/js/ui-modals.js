@@ -35,57 +35,57 @@ export function renderToolsPage(state, toolsUi) {
   const waMsg = `Hi! I want the Rs. ${settings.bundlePrice} All-Access plan so I can unlock all courses and the Business Tools (Profit Calculator & Simple Daily Cashbook).`;
 
   const renderLockedOverlay = () => `
-    <div class="space-y-5 min-w-0">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+    <div class="space-y-6 min-w-0">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
         <button
           type="button"
           data-locked-tool="cashbook"
-          class="text-left bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-emerald-400 p-5 sm:p-6 transition-all flex flex-col justify-between gap-5 min-w-0"
+          class="text-left bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)] hover:border-emerald-400 p-6 sm:p-7 transition-all flex flex-col justify-between gap-5 min-w-0"
         >
-          <div class="space-y-3 min-w-0">
+          <div class="space-y-3.5 min-w-0">
             <div class="flex items-center justify-between gap-3">
               <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                 ${iconSvg('wallet', 'w-5 h-5')}
               </div>
-              <span class="text-xs font-semibold text-slate-500 tabular-nums">
+              <span class="text-xs font-semibold text-slate-500 leading-normal tabular-nums">
                 All-Access · ${currency} ${bundlePriceText}
               </span>
             </div>
-            <h2 class="text-[17px] font-bold text-slate-900 leading-[1.48] break-words">${escapeHtml(t(lang, 'toolCashbookTitle'))}</h2>
-            <p class="text-[14.5px] text-slate-600 leading-[1.8] break-words">${escapeHtml(t(lang, 'toolCashbookDesc'))}</p>
+            <h2 class="text-[17px] font-bold text-slate-900 leading-[1.52] break-words">${escapeHtml(t(lang, 'toolCashbookTitle'))}</h2>
+            <p class="text-[14.5px] text-slate-600 leading-[1.85] break-words">${escapeHtml(t(lang, 'toolCashbookDesc'))}</p>
           </div>
         </button>
 
         <button
           type="button"
           data-locked-tool="calculator"
-          class="text-left bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] hover:border-[#2EC4B6] p-5 sm:p-6 transition-all flex flex-col justify-between gap-5 min-w-0"
+          class="text-left bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)] hover:border-[#2EC4B6] p-6 sm:p-7 transition-all flex flex-col justify-between gap-5 min-w-0"
         >
-          <div class="space-y-3 min-w-0">
+          <div class="space-y-3.5 min-w-0">
             <div class="flex items-center justify-between gap-3">
               <div class="w-11 h-11 rounded-xl bg-teal-50 text-[#0d9488] flex items-center justify-center shrink-0">
                 ${iconSvg('calculator', 'w-5 h-5')}
               </div>
-              <span class="text-xs font-semibold text-slate-500 tabular-nums">
+              <span class="text-xs font-semibold text-slate-500 leading-normal tabular-nums">
                 All-Access · ${currency} ${bundlePriceText}
               </span>
             </div>
-            <h2 class="text-[17px] font-bold text-slate-900 leading-[1.48] break-words">${escapeHtml(t(lang, 'toolCalcTitle'))}</h2>
-            <p class="text-[14.5px] text-slate-600 leading-[1.8] break-words">${escapeHtml(t(lang, 'toolCalcDesc'))}</p>
+            <h2 class="text-[17px] font-bold text-slate-900 leading-[1.52] break-words">${escapeHtml(t(lang, 'toolCalcTitle'))}</h2>
+            <p class="text-[14.5px] text-slate-600 leading-[1.85] break-words">${escapeHtml(t(lang, 'toolCalcDesc'))}</p>
           </div>
         </button>
       </div>
 
       <!-- Upgrade Prompt Card -->
-      <div id="tools-upgrade-card" class="bg-white rounded-2xl border-2 border-[#2EC4B6] shadow-[0_1px_3px_rgba(15,23,42,0.04)] p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 min-w-0">
-        <div class="space-y-2.5 max-w-xl min-w-0">
-          <div class="text-xs font-bold text-[#0d9488] tabular-nums">
+      <div id="tools-upgrade-card" class="bg-white rounded-2xl border-2 border-[#2EC4B6] shadow-[0_3px_12px_rgba(15,23,42,0.06)] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 min-w-0">
+        <div class="space-y-3 max-w-xl min-w-0">
+          <div class="text-xs font-bold text-[#0d9488] leading-normal tabular-nums">
             ${currency} ${bundlePriceText} · ${lang === 'si' ? 'ජීවිත කාලයටම' : 'Lifetime All-Access'}
           </div>
-          <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-[1.48] break-words" style="text-wrap: balance;">
+          <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-[1.5] break-words" style="text-wrap: balance;">
             ${escapeHtml(t(lang, 'toolsUnlockTitle'))}
           </h3>
-          <p class="text-[14.5px] text-slate-600 leading-[1.8] break-words">
+          <p class="text-[14.5px] text-slate-600 leading-[1.85] break-words">
             ${escapeHtml(note)}
           </p>
         </div>
@@ -120,11 +120,11 @@ export function renderToolsPage(state, toolsUi) {
     return `
       <div class="space-y-6 min-w-0">
         <!-- Responsive Tool Switcher -->
-        <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 rounded-xl bg-white border border-slate-200/80 gap-1">
+        <div class="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 rounded-xl bg-white border border-slate-200/95 shadow-[0_2px_6px_rgba(15,23,42,0.04)] gap-1">
           <button
             type="button"
             data-switch-tool="cashbook"
-            class="px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-colors text-center leading-snug ${
+            class="px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-center leading-[1.5] ${
               activeTool === 'cashbook'
                 ? 'bg-slate-900 text-white'
                 : 'text-slate-600 hover:text-slate-900'
@@ -135,7 +135,7 @@ export function renderToolsPage(state, toolsUi) {
           <button
             type="button"
             data-switch-tool="calculator"
-            class="px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold transition-colors text-center leading-snug ${
+            class="px-3 sm:px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors text-center leading-[1.5] ${
               activeTool === 'calculator'
                 ? 'bg-slate-900 text-white'
                 : 'text-slate-600 hover:text-slate-900'
@@ -148,24 +148,24 @@ export function renderToolsPage(state, toolsUi) {
         ${
           activeTool === 'cashbook'
             ? `
-            <div class="space-y-5 min-w-0">
+            <div class="space-y-6 min-w-0">
               <!-- Live Summary Cards at Top -->
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 tabular-nums">
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 min-w-0">
-                  <div class="text-xs font-semibold text-slate-500">${escapeHtml(t(lang, 'cashbookTotalIncome'))}</div>
-                  <div class="text-xl sm:text-2xl font-extrabold text-emerald-600 mt-1 truncate">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 tabular-nums">
+                <div class="bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)] p-5 min-w-0">
+                  <div class="text-xs font-semibold text-slate-500 leading-normal">${escapeHtml(t(lang, 'cashbookTotalIncome'))}</div>
+                  <div class="text-xl sm:text-2xl font-bold text-emerald-600 leading-normal py-0.5 mt-1 truncate">
                     ${currency} ${summary.totalIncome.toLocaleString()}
                   </div>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-4 sm:p-5 min-w-0">
-                  <div class="text-xs font-semibold text-slate-500">${escapeHtml(t(lang, 'cashbookTotalExpense'))}</div>
-                  <div class="text-xl sm:text-2xl font-extrabold text-rose-600 mt-1 truncate">
+                <div class="bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)] p-5 min-w-0">
+                  <div class="text-xs font-semibold text-slate-500 leading-normal">${escapeHtml(t(lang, 'cashbookTotalExpense'))}</div>
+                  <div class="text-xl sm:text-2xl font-bold text-rose-600 leading-normal py-0.5 mt-1 truncate">
                     ${currency} ${summary.totalExpense.toLocaleString()}
                   </div>
                 </div>
-                <div class="bg-white rounded-2xl border-2 border-[#2EC4B6] p-4 sm:p-5 min-w-0">
-                  <div class="text-xs font-bold text-[#2EC4B6]">${escapeHtml(t(lang, 'cashbookNetProfit'))}</div>
-                  <div class="text-xl sm:text-2xl font-extrabold mt-1 truncate ${
+                <div class="bg-white rounded-2xl border-2 border-[#2EC4B6] shadow-[0_2px_8px_rgba(15,23,42,0.05)] p-5 min-w-0">
+                  <div class="text-xs font-bold text-[#0d9488] leading-normal">${escapeHtml(t(lang, 'cashbookNetProfit'))}</div>
+                  <div class="text-xl sm:text-2xl font-bold leading-normal py-0.5 mt-1 truncate ${
                     summary.netProfit >= 0 ? 'text-slate-900' : 'text-rose-600'
                   }">
                     ${summary.netProfit < 0 ? '- ' : ''}${currency} ${Math.abs(summary.netProfit).toLocaleString()}

@@ -68,6 +68,7 @@ const state = {
   studentSession: null,
   isAdmin: false,
   authModalOpen: false,
+  activeMobTab: 'home', // 'home' | 'free' | 'tools' | 'account'
 };
 
 const toolsUi = {
@@ -121,12 +122,12 @@ function getActiveSiteName() {
 function applyBrandLogo(containerEl, siteName, logoUrl) {
   if (!containerEl) return;
   if (logoUrl) {
-    containerEl.classList.remove('bg-[#2EC4B6]', 'text-white');
-    containerEl.classList.add('bg-white', 'border', 'border-slate-200/80');
+    containerEl.classList.remove('bg-[#0F766E]', 'text-white');
+    containerEl.classList.add('bg-white', 'border', 'border-[#E2E8F0]');
     containerEl.innerHTML = `<img src="${escapeHtml(logoUrl)}" alt="${escapeHtml(siteName)}" referrerpolicy="no-referrer" class="w-full h-full object-cover" />`;
   } else {
-    containerEl.classList.add('bg-[#2EC4B6]', 'text-white');
-    containerEl.classList.remove('bg-white', 'border', 'border-slate-200/80');
+    containerEl.classList.add('bg-[#0F766E]', 'text-white');
+    containerEl.classList.remove('bg-white', 'border', 'border-[#E2E8F0]');
     containerEl.textContent = (siteName || 'S').charAt(0).toUpperCase();
   }
 }
@@ -209,13 +210,26 @@ function renderShellLabels() {
   const setMobActive = (id, active) => {
     const el = document.getElementById(id);
     if (!el) return;
-    el.classList.toggle('text-[#0d9488]', active);
+    el.classList.toggle('text-[#0F766E]', active);
     el.classList.toggle('text-slate-500', !active);
+    el.setAttribute('aria-current', active ? 'page' : 'false');
+    const indicator = el.querySelector('[data-mob-indicator]');
+    if (indicator) {
+      indicator.classList.toggle('hidden', !active);
+    }
   };
-  setMobActive('mob-btn-home', state.view === 'home' || state.view === 'course');
-  setMobActive('mob-btn-free', false);
-  setMobActive('mob-btn-tools', state.view === 'tools');
-  setMobActive('mob-btn-account', state.view === 'admin');
+  const currentTab =
+    state.view === 'tools'
+      ? 'tools'
+      : state.view === 'admin'
+        ? 'account'
+        : state.activeMobTab === 'free' && state.view === 'home'
+          ? 'free'
+          : 'home';
+  setMobActive('mob-btn-home', currentTab === 'home');
+  setMobActive('mob-btn-free', currentTab === 'free');
+  setMobActive('mob-btn-tools', currentTab === 'tools');
+  setMobActive('mob-btn-account', currentTab === 'account');
 
   // Plan-aware navigation & All-Access Active header badge
   const isBundleMember =
@@ -606,7 +620,7 @@ function renderAuthModal() {
           <button
             id="auth-submit-btn"
             type="submit"
-            class="w-full min-h-[48px] rounded-xl bg-[#0d9488] hover:bg-teal-700 text-white font-semibold text-sm transition-colors"
+            class="w-full min-h-[48px] rounded-xl bg-[#0F766E] hover:bg-[#115E59] text-white font-semibold text-sm transition-colors"
           >
             ${escapeHtml(t(lang, 'loginSubmitBtn'))}
           </button>
@@ -786,12 +800,21 @@ function initGlobalShellBindings() {
   });
 
   // Mobile App Bottom Bar Navigation
-  document.getElementById('mob-btn-home')?.addEventListener('click', goHome);
+  document.getElementById('mob-btn-home')?.addEventListener('click', () => {
+    state.activeMobTab = 'home';
+    goHome();
+  });
   document.getElementById('mob-btn-free')?.addEventListener('click', () => {
+    state.activeMobTab = 'free';
+    renderShellLabels();
     scrollToHomeSection('free-courses-section');
   });
-  document.getElementById('mob-btn-tools')?.addEventListener('click', goTools);
+  document.getElementById('mob-btn-tools')?.addEventListener('click', () => {
+    state.activeMobTab = 'tools';
+    goTools();
+  });
   document.getElementById('mob-btn-account')?.addEventListener('click', () => {
+    state.activeMobTab = 'account';
     if (state.isAdmin) {
       state.view = 'admin';
       renderMainContent();

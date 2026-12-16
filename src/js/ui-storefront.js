@@ -14,7 +14,7 @@ import { renderLessonContent } from './lesson-renderer.js';
 const FALLBACK_COVER = '/src/assets/images/cover_crafts_gifts_1796889163720.jpg';
 
 const CARD_SURFACE =
-  'bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)]';
+  'bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)]';
 
 export function isBundlePlan(plan) {
   return plan === 'bundle' || plan === 'all';
@@ -99,22 +99,22 @@ function renderPricingComparisonSection(state, publishedCount) {
   if (isSinglePlanMember(state)) {
     const waMsgUpgrade = `Hi! I currently have a Single Course plan (0${studentSession.phone}) and want to upgrade to the All-Access Lifetime Bundle (${currency} ${settings.bundlePrice}/-). Please guide me.`;
     return `
-      <section id="packages-section" class="space-y-4 sm:space-y-5 scroll-mt-20">
-        <div class="bg-white rounded-2xl border-2 border-[#2EC4B6] shadow-[0_1px_3px_rgba(15,23,42,0.04)] p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-4 max-w-xl">
-            <div class="space-y-2">
-              <div class="text-xs font-bold text-[#0d9488]">
+      <section id="packages-section" class="space-y-5 sm:space-y-6 pt-8 sm:pt-10 border-t border-slate-300/60 scroll-mt-20">
+        <div class="bg-white rounded-2xl border-2 border-[#2EC4B6] shadow-[0_3px_12px_rgba(15,23,42,0.06)] p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-7">
+          <div class="space-y-5 max-w-xl">
+            <div class="space-y-2.5">
+              <div class="text-xs font-bold text-[#0d9488] leading-normal">
                 ${escapeHtml(t(lang, 'bundlePlanBadge'))}
               </div>
-              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-[1.45]" style="text-wrap: balance;">
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 leading-[1.48]" style="text-wrap: balance;">
                 ${escapeHtml(t(lang, 'upgradeBundleTitle'))}
               </h2>
-              <p class="text-[14.5px] text-slate-600 leading-[1.8]">
+              <p class="text-[14.5px] text-slate-600 leading-[1.85]">
                 ${escapeHtml(t(lang, 'upgradeBundleSub'))}
               </p>
             </div>
 
-            <ul class="space-y-3 text-[14.5px] text-slate-700 pt-4 border-t border-slate-100 leading-[1.75]">
+            <ul class="space-y-3.5 text-[14.5px] text-slate-700 pt-5 border-t border-slate-100 leading-[1.8]">
               <li class="flex items-start gap-3">
                 <span class="text-emerald-600 font-bold shrink-0">✓</span>
                 <span class="font-semibold text-slate-900">${escapeHtml(countLabel)}</span>
@@ -154,24 +154,24 @@ function renderPricingComparisonSection(state, publishedCount) {
   const waMsgBundle = `Hi! I want the All-Access Lifetime Bundle for ${currency} ${settings.bundlePrice} (All courses + FREE Business Tools). Please share payment details.`;
 
   return `
-    <section id="packages-section" class="space-y-4 sm:space-y-5 scroll-mt-20">
+    <section id="packages-section" class="space-y-5 sm:space-y-6 pt-8 sm:pt-10 border-t border-slate-300/60 scroll-mt-20">
       ${renderSectionHeader({
         title: t(lang, 'packagesSectionTitle'),
         subtitle: t(lang, 'packagesSectionSub'),
       })}
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 items-stretch">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7 items-stretch">
         <!-- Plan 1: Single Course -->
-        <div class="${CARD_SURFACE} p-5 sm:p-7 flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <div class="space-y-1.5">
-              <div class="text-xs font-semibold text-slate-500">
+        <div class="${CARD_SURFACE} p-6 sm:p-8 flex flex-col justify-between gap-7">
+          <div class="space-y-5">
+            <div class="space-y-2">
+              <div class="text-xs font-semibold text-slate-500 leading-normal">
                 ${lang === 'si' ? 'තනි පාඨමාලාව' : 'Single Course'}
               </div>
-              <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-[1.45]">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-[1.48]">
                 ${escapeHtml(t(lang, 'singlePlanTitle'))}
               </h3>
-              <p class="text-[14px] text-slate-600 leading-[1.75]">
+              <p class="text-[14.5px] text-slate-600 leading-[1.82]">
                 ${escapeHtml(t(lang, 'singlePlanDesc'))}
               </p>
             </div>
@@ -180,7 +180,7 @@ function renderPricingComparisonSection(state, publishedCount) {
               ${currency} ${settings.singlePrice.toLocaleString()}/-
             </div>
 
-            <ul class="space-y-3 text-[14.5px] text-slate-700 pt-4 border-t border-slate-100 leading-[1.75]">
+            <ul class="space-y-3.5 text-[14.5px] text-slate-700 pt-5 border-t border-slate-100 leading-[1.82]">
               <li class="flex items-start gap-3">
                 <span class="text-[#0d9488] font-bold shrink-0">✓</span>
                 <span>${escapeHtml(t(lang, 'singlePlanBullet1'))}</span>
@@ -200,7 +200,7 @@ function renderPricingComparisonSection(state, publishedCount) {
             href="${buildWhatsAppLink(settings.whatsappNumber, waMsgSingle, refCode)}"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full inline-flex items-center justify-center gap-2 px-5 min-h-[46px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 text-sm font-semibold transition-colors"
+            class="w-full inline-flex items-center justify-center gap-2 px-5 min-h-[48px] rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-900 text-sm font-semibold transition-colors"
           >
             ${iconSvg('whatsapp', 'w-4 h-4 text-emerald-600 shrink-0')}
             <span>${escapeHtml(t(lang, 'whatsappOrderBtn'))}</span>
@@ -208,16 +208,16 @@ function renderPricingComparisonSection(state, publishedCount) {
         </div>
 
         <!-- Plan 2: All-Access Lifetime Bundle -->
-        <div class="bg-white rounded-2xl border-2 border-[#2EC4B6] shadow-[0_1px_3px_rgba(15,23,42,0.04)] p-5 sm:p-7 flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <div class="space-y-1.5">
-              <div class="text-xs font-bold text-[#0d9488]">
+        <div class="bg-white rounded-2xl border-2 border-[#2EC4B6] shadow-[0_3px_12px_rgba(15,23,42,0.06)] p-6 sm:p-8 flex flex-col justify-between gap-7">
+          <div class="space-y-5">
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-[#0d9488] leading-normal">
                 ${escapeHtml(t(lang, 'bundlePlanBadge'))}
               </div>
-              <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-[1.45]">
+              <h3 class="text-lg sm:text-xl font-bold text-slate-900 leading-[1.48]">
                 ${escapeHtml(t(lang, 'bundlePlanTitle'))}
               </h3>
-              <p class="text-[14px] text-slate-600 leading-[1.75]">
+              <p class="text-[14.5px] text-slate-600 leading-[1.82]">
                 ${escapeHtml(t(lang, 'bundlePlanDesc'))}
               </p>
             </div>
@@ -227,7 +227,7 @@ function renderPricingComparisonSection(state, publishedCount) {
               <span class="text-xs font-medium text-slate-400 line-through">${currency} ${(settings.singlePrice * Math.max(publishedCount, 5)).toLocaleString()}</span>
             </div>
 
-            <ul class="space-y-3 text-[14.5px] text-slate-700 pt-4 border-t border-slate-100 leading-[1.75]">
+            <ul class="space-y-3.5 text-[14.5px] text-slate-700 pt-5 border-t border-slate-100 leading-[1.82]">
               <li class="flex items-start gap-3">
                 <span class="text-emerald-600 font-bold shrink-0">✓</span>
                 <span class="font-semibold text-slate-900">${escapeHtml(countLabel)}</span>
@@ -358,27 +358,27 @@ export function renderStorefront(state) {
       : ['Low startup capital', 'Step-by-step home guides', 'Profit math & selling tips'];
 
   return `
-    <div class="space-y-8 sm:space-y-12">
+    <div class="space-y-12 sm:space-y-16">
       <!-- 1. Hero Section (Calm, Spacious, Scannable White Block) -->
-      <section class="${CARD_SURFACE} p-5 sm:p-9 space-y-6 min-w-0">
-        <div class="space-y-3.5 max-w-3xl min-w-0">
-          <div class="text-xs sm:text-[13px] font-semibold text-[#0d9488]">
+      <section class="${CARD_SURFACE} p-6 sm:p-10 space-y-6 sm:space-y-7 min-w-0">
+        <div class="space-y-4 max-w-3xl min-w-0">
+          <div class="text-xs sm:text-[13.5px] font-semibold text-[#0d9488] leading-normal">
             ${lang === 'si' ? 'ශ්‍රී ලංකාවේ කුඩා ව්‍යාපාර පුහුණු පාඨමාලා' : 'Sri Lankan Small-Business Micro-Courses'}
           </div>
-          <h1 class="text-[22px] sm:text-[34px] font-bold text-slate-900 leading-[1.45] break-words" style="text-wrap: balance;">
+          <h1 class="text-[22px] sm:text-[34px] font-bold text-slate-900 leading-[1.48] break-words" style="text-wrap: balance;">
             ${escapeHtml(t(lang, 'heroTitle'))}
           </h1>
-          <p class="text-[14.5px] sm:text-[16px] text-slate-600 leading-[1.82] max-w-2xl break-words">
+          <p class="text-[14.5px] sm:text-[16px] text-slate-600 leading-[1.88] max-w-2xl break-words">
             ${escapeHtml(t(lang, 'heroSubtitle'))}
           </p>
         </div>
 
-        <!-- Scannable 3-Point Value Strip (replaces dense 3rd paragraph wall of text) -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-4 pt-4 border-t border-slate-100 text-[13.5px] text-slate-700 font-medium">
+        <!-- Scannable 3-Point Value Strip with generous spacing -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-5 pt-5 border-t border-slate-100 text-[14px] text-slate-700 font-medium">
           ${heroHighlights
             .map(
               (item) => `
-              <div class="flex items-center gap-2.5 leading-[1.6]">
+              <div class="flex items-start gap-2.5 leading-[1.7]">
                 <span class="text-[#0d9488] font-bold shrink-0">✓</span>
                 <span>${escapeHtml(item)}</span>
               </div>`
@@ -386,7 +386,7 @@ export function renderStorefront(state) {
             .join('')}
         </div>
 
-        <div class="flex flex-col sm:flex-row sm:items-center gap-3 pt-1">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-2">
           <button
             type="button"
             id="btn-hero-free"
@@ -412,13 +412,13 @@ export function renderStorefront(state) {
       ${
         !state.coursesLoading && freeCourses.length > 0 && !q && selectedCategory === 'ALL'
           ? `
-          <section id="free-courses-section" class="space-y-4 sm:space-y-5 scroll-mt-20">
+          <section id="free-courses-section" class="space-y-5 sm:space-y-6 pt-8 sm:pt-10 border-t border-slate-300/60 scroll-mt-20">
             ${renderSectionHeader({
               title: t(lang, 'freeSectionTitle'),
               subtitle: t(lang, 'freeSectionSub'),
               meta: lang === 'si' ? `පාඨමාලා ${freeCourses.length}` : `${freeCourses.length} free`,
             })}
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
               ${freeCourses.map((course) => renderCourseCard(course, state)).join('')}
             </div>
           </section>
@@ -427,7 +427,7 @@ export function renderStorefront(state) {
       }
 
       <!-- 3. All Courses & Category Catalog Section -->
-      <section id="all-courses-section" class="space-y-4 sm:space-y-5 scroll-mt-20">
+      <section id="all-courses-section" class="space-y-5 sm:space-y-6 pt-8 sm:pt-10 border-t border-slate-300/60 scroll-mt-20">
         ${renderSectionHeader({
           title: t(lang, 'allCoursesSectionTitle'),
           subtitle: t(lang, 'allCoursesSectionSub'),
@@ -440,7 +440,7 @@ export function renderStorefront(state) {
         })}
 
         <!-- Dedicated Search & Category Filter Card -->
-        <div class="${CARD_SURFACE} p-4 sm:p-5 space-y-3.5 min-w-0">
+        <div class="${CARD_SURFACE} p-5 sm:p-6 space-y-4 min-w-0">
           <div class="relative w-full">
             <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>
             <input
@@ -452,16 +452,16 @@ export function renderStorefront(state) {
             />
           </div>
 
-          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5 min-w-0">
+          <div class="flex items-center gap-2.5 overflow-x-auto no-scrollbar pt-0.5 min-w-0">
             ${categories
               .map(
                 (cat) => `
                 <button
                   data-filter-cat="${cat.id}"
-                  class="px-4 h-10 rounded-xl text-[13px] font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                  class="px-4 h-10 rounded-xl text-[13px] font-semibold leading-normal whitespace-nowrap shrink-0 transition-colors ${
                     selectedCategory === cat.id
                       ? 'bg-slate-900 text-white'
-                      : 'bg-slate-100/80 text-slate-700 hover:bg-slate-200/70'
+                      : 'bg-slate-100 text-slate-700 hover:bg-slate-200/80'
                   }"
                 >
                   ${escapeHtml(cat.label)}
@@ -475,13 +475,13 @@ export function renderStorefront(state) {
         <!-- Course Cards Grid -->
         ${
           state.coursesLoading
-            ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+            ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                 ${[1, 2, 3, 4, 5, 6]
                   .map(
                     () => `
-                  <div class="${CARD_SURFACE} overflow-hidden animate-pulse">
-                    <div class="aspect-video w-full bg-slate-200/70"></div>
-                    <div class="p-5 space-y-3.5">
+                  <div class="${CARD_SURFACE} animate-pulse">
+                    <div class="aspect-video w-full rounded-t-2xl bg-slate-200/70"></div>
+                    <div class="p-6 space-y-3.5">
                       <div class="h-3 bg-slate-100 rounded w-1/3"></div>
                       <div class="h-4 bg-slate-200/80 rounded w-3/4"></div>
                       <div class="h-3 bg-slate-100 rounded w-1/2"></div>
@@ -492,19 +492,19 @@ export function renderStorefront(state) {
               </div>`
             : publishedCourses.length === 0 && visibleComingSoon.length === 0
               ? `<div class="${CARD_SURFACE} p-10 text-center">
-                  <p class="text-[15px] text-slate-600 font-medium leading-[1.8]">
+                  <p class="text-[15px] text-slate-600 font-medium leading-[1.85]">
                     ${lang === 'si' ? 'පාඨමාලා ඉක්මනින් මෙහි දිස්වනු ඇත.' : 'Courses will appear here shortly.'}
                   </p>
                 </div>`
               : filteredCatalog.length === 0 && visibleComingSoon.length === 0
                 ? `<div class="${CARD_SURFACE} p-10 text-center space-y-4">
-                    <p class="text-[15px] text-slate-600 font-medium leading-[1.8]">${lang === 'si' ? 'ඔබ සෙවූ පාඨමාලාව හමු නොවීය.' : 'No matching courses found.'}</p>
+                    <p class="text-[15px] text-slate-600 font-medium leading-[1.85]">${lang === 'si' ? 'ඔබ සෙවූ පාඨමාලාව හමු නොවීය.' : 'No matching courses found.'}</p>
                     <button data-filter-cat="ALL" class="px-5 h-10 rounded-xl bg-[#0d9488] text-white text-xs font-semibold">
                       ${lang === 'si' ? 'සියලුම පාඨමාලා පෙන්වන්න' : 'Show All Courses'}
                     </button>
                   </div>`
                 : filteredCatalog.length > 0
-                  ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                  ? `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                       ${filteredCatalog.map((course) => renderCourseCard(course, state)).join('')}
                     </div>`
                   : ''
@@ -513,12 +513,12 @@ export function renderStorefront(state) {
         <!-- Coming Soon Section -->
         ${
           !state.coursesLoading && visibleComingSoon.length > 0
-            ? `<div class="pt-6 space-y-4">
+            ? `<div class="pt-8 space-y-5 border-t border-slate-200/80">
                 ${renderSectionHeader({
                   title: t(lang, 'comingSoonSectionTitle'),
                   subtitle: t(lang, 'comingSoonSectionSub'),
                 })}
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
                   ${visibleComingSoon.map((course) => renderComingSoonCard(course, state)).join('')}
                 </div>
               </div>`
@@ -530,7 +530,7 @@ export function renderStorefront(state) {
       ${renderPricingComparisonSection(state, publishedCourses.length)}
 
       <!-- 5. Business Tools Showcase Section -->
-      <section id="tools-showcase-section" class="space-y-4 sm:space-y-5 min-w-0 scroll-mt-20">
+      <section id="tools-showcase-section" class="space-y-5 sm:space-y-6 pt-8 sm:pt-10 border-t border-slate-300/60 min-w-0 scroll-mt-20">
         ${renderSectionHeader({
           title: t(lang, 'toolsBannerTitle'),
           subtitle: t(lang, 'toolsBannerSub'),
@@ -539,15 +539,15 @@ export function renderStorefront(state) {
             : `${lang === 'si' ? 'රු.' : 'Rs.'} ${settings.bundlePrice.toLocaleString()} All-Access`,
         })}
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-7">
           <!-- Tool Card 1: Simple Daily Cashbook -->
-          <div class="${CARD_SURFACE} p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
-            <div class="space-y-3.5">
+          <div class="${CARD_SURFACE} p-6 sm:p-7 flex flex-col justify-between gap-6 min-w-0">
+            <div class="space-y-4">
               <div class="flex items-center justify-between gap-3">
                 <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
                   ${iconSvg('wallet', 'w-5 h-5')}
                 </div>
-                <span class="text-xs font-semibold tabular-nums ${
+                <span class="text-xs font-semibold leading-normal tabular-nums ${
                   hasFullBundleAccess(state) ? 'text-emerald-700' : 'text-slate-500'
                 }">
                   ${
@@ -557,17 +557,17 @@ export function renderStorefront(state) {
                   }
                 </span>
               </div>
-              <h3 class="text-[17px] sm:text-lg font-bold text-slate-900 leading-[1.48] break-words">
+              <h3 class="text-[17px] sm:text-lg font-bold text-slate-900 leading-[1.52] break-words">
                 ${escapeHtml(t(lang, 'toolCashbookTitle'))}
               </h3>
-              <p class="text-[14.5px] text-slate-600 leading-[1.8] break-words">
+              <p class="text-[14.5px] text-slate-600 leading-[1.85] break-words">
                 ${escapeHtml(t(lang, 'toolCashbookDesc'))}
               </p>
             </div>
             <button
               type="button"
               data-open-tools-page="cashbook"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 min-h-[46px] rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 min-h-[48px] rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors"
             >
               <span>${escapeHtml(t(lang, 'toolsBannerCta'))}</span>
               ${iconSvg('arrowRight', 'w-4 h-4')}
@@ -575,13 +575,13 @@ export function renderStorefront(state) {
           </div>
 
           <!-- Tool Card 2: Profit Calculator -->
-          <div class="${CARD_SURFACE} p-5 sm:p-6 flex flex-col justify-between gap-5 min-w-0">
-            <div class="space-y-3.5">
+          <div class="${CARD_SURFACE} p-6 sm:p-7 flex flex-col justify-between gap-6 min-w-0">
+            <div class="space-y-4">
               <div class="flex items-center justify-between gap-3">
                 <div class="w-11 h-11 rounded-xl bg-teal-50 text-[#0d9488] flex items-center justify-center shrink-0">
                   ${iconSvg('calculator', 'w-5 h-5')}
                 </div>
-                <span class="text-xs font-semibold tabular-nums ${
+                <span class="text-xs font-semibold leading-normal tabular-nums ${
                   hasFullBundleAccess(state) ? 'text-emerald-700' : 'text-slate-500'
                 }">
                   ${
@@ -591,17 +591,17 @@ export function renderStorefront(state) {
                   }
                 </span>
               </div>
-              <h3 class="text-[17px] sm:text-lg font-bold text-slate-900 leading-[1.48] break-words">
+              <h3 class="text-[17px] sm:text-lg font-bold text-slate-900 leading-[1.52] break-words">
                 ${escapeHtml(t(lang, 'toolCalcTitle'))}
               </h3>
-              <p class="text-[14.5px] text-slate-600 leading-[1.8] break-words">
+              <p class="text-[14.5px] text-slate-600 leading-[1.85] break-words">
                 ${escapeHtml(t(lang, 'toolCalcDesc'))}
               </p>
             </div>
             <button
               type="button"
               data-open-tools-page="calculator"
-              class="w-full inline-flex items-center justify-center gap-2 px-4 min-h-[46px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-900 text-sm font-semibold transition-colors"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 min-h-[48px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-900 text-sm font-semibold transition-colors"
             >
               <span>${escapeHtml(t(lang, 'toolsBannerCta'))}</span>
               ${iconSvg('arrowRight', 'w-4 h-4')}
@@ -612,8 +612,8 @@ export function renderStorefront(state) {
         ${
           hasFullBundleAccess(state)
             ? ''
-            : `<div class="${CARD_SURFACE} border-[#2EC4B6]/60 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                 <p class="text-[14px] font-medium text-slate-700 leading-[1.75] break-words">
+            : `<div class="${CARD_SURFACE} border-[#2EC4B6]/60 p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                 <p class="text-[14.5px] font-medium text-slate-700 leading-[1.82] break-words">
                    ${escapeHtml(t(lang, 'toolsIncludedNote').replace('{price}', settings.bundlePrice.toLocaleString()))}
                  </p>
                  <a
@@ -624,7 +624,7 @@ export function renderStorefront(state) {
                    )}"
                    target="_blank"
                    rel="noopener noreferrer"
-                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shrink-0 transition-colors whitespace-nowrap"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 min-h-[46px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold shrink-0 transition-colors whitespace-nowrap"
                  >
                    ${iconSvg('whatsapp', 'w-4 h-4 shrink-0')}
                    <span>${escapeHtml(t(lang, 'toolsBannerUnlockCta'))}</span>
@@ -637,17 +637,17 @@ export function renderStorefront(state) {
       ${
         reviews.length > 0
           ? `
-          <section id="reviews-section" class="space-y-4 sm:space-y-5 min-w-0">
+          <section id="reviews-section" class="space-y-5 sm:space-y-6 pt-8 sm:pt-10 border-t border-slate-300/60 min-w-0">
             ${renderSectionHeader({
               title: t(lang, 'reviewsSectionTitle'),
               subtitle: t(lang, 'reviewsSectionSub'),
             })}
-            <div class="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 pb-1 md:grid md:grid-cols-3 md:overflow-visible min-w-0">
+            <div class="flex overflow-x-auto no-scrollbar snap-x snap-mandatory gap-4 pb-2 md:grid md:grid-cols-3 md:overflow-visible min-w-0">
               ${reviews
                 .map(
                   (rev) => `
-                  <figure class="w-[80vw] max-w-[310px] sm:w-[310px] md:w-auto shrink-0 snap-start ${CARD_SURFACE} overflow-hidden flex flex-col">
-                    <div class="bg-slate-50 p-2.5">
+                  <figure class="w-[82vw] max-w-[310px] sm:w-[310px] md:w-auto shrink-0 snap-start ${CARD_SURFACE} flex flex-col">
+                    <div class="bg-slate-50 p-2.5 rounded-t-2xl overflow-hidden">
                       <img
                         src="${escapeHtml(rev.imageUrl)}"
                         alt="${escapeHtml(rev.caption || t(lang, 'reviewsSectionTitle'))}"
@@ -658,7 +658,7 @@ export function renderStorefront(state) {
                     </div>
                     ${
                       rev.caption
-                        ? `<figcaption class="px-4 py-3.5 text-[13.5px] text-slate-700 font-medium leading-[1.7] border-t border-slate-100 break-words">
+                        ? `<figcaption class="px-5 py-4 text-[14px] text-slate-700 font-medium leading-[1.78] border-t border-slate-100 break-words">
                              ${escapeHtml(rev.caption)}
                            </figcaption>`
                         : ''
@@ -720,9 +720,9 @@ function renderCourseCard(course, state) {
   return `
     <article
       data-open-course="${escapeHtml(course.id)}"
-      class="group ${CARD_SURFACE} overflow-hidden hover:border-slate-300 hover:shadow-md transition-all cursor-pointer flex flex-col"
+      class="group ${CARD_SURFACE} hover:border-slate-300 hover:shadow-md transition-all cursor-pointer flex flex-col"
     >
-      <div class="aspect-video w-full bg-slate-100 overflow-hidden">
+      <div class="aspect-video w-full rounded-t-2xl bg-slate-100 overflow-hidden">
         <img
           src="${escapeHtml(thumb)}"
           alt="${escapeHtml(title)}"
@@ -733,40 +733,40 @@ function renderCourseCard(course, state) {
         />
       </div>
 
-      <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+      <div class="p-5 sm:p-6 pb-6 flex-1 flex flex-col justify-between gap-5">
         <div class="space-y-3">
-          <!-- Quiet Unboxed Metadata Line -->
-          <div class="flex items-center gap-2 text-xs leading-none">
+          <!-- Quiet Unboxed Metadata Line (generous line-height prevents Sinhala pillam clipping) -->
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-[1.6]">
             <span class="font-bold tabular-nums ${statusColor}">${escapeHtml(statusText)}</span>
             ${
               categoryLabel
                 ? `<span class="text-slate-300" aria-hidden="true">·</span>
-                   <span class="text-slate-500 font-medium truncate">${escapeHtml(categoryLabel)}</span>`
+                   <span class="text-slate-500 font-medium">${escapeHtml(categoryLabel)}</span>`
                 : ''
             }
           </div>
 
-          <h3 class="text-[16px] sm:text-[17px] font-bold text-slate-900 leading-[1.5] group-hover:text-[#0d9488] transition-colors">
+          <h3 class="text-[16.5px] sm:text-[17px] font-bold text-slate-900 leading-[1.55] group-hover:text-[#0d9488] transition-colors break-words">
             ${escapeHtml(title)}
           </h3>
         </div>
 
         <div class="space-y-4">
-          <div class="grid grid-cols-2 gap-4 pt-3.5 border-t border-slate-100">
-            <div class="space-y-1 min-w-0">
-              <div class="text-[11.5px] text-slate-500 font-medium">${escapeHtml(t(lang, 'initialCostLabel'))}</div>
-              <div class="text-[13.5px] sm:text-sm font-bold text-slate-900 tabular-nums leading-[1.4]">${escapeHtml(cost)}</div>
+          <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100">
+            <div class="space-y-1.5 min-w-0">
+              <div class="text-[12px] text-slate-500 font-medium leading-[1.5]">${escapeHtml(t(lang, 'initialCostLabel'))}</div>
+              <div class="text-[13.5px] sm:text-sm font-bold text-slate-900 tabular-nums leading-[1.5]">${escapeHtml(cost)}</div>
             </div>
-            <div class="space-y-1 min-w-0">
-              <div class="text-[11.5px] text-slate-500 font-medium">${escapeHtml(t(lang, 'monthlyIncomeLabel'))}</div>
-              <div class="text-[13.5px] sm:text-sm font-bold text-[#0d9488] tabular-nums leading-[1.4]">${escapeHtml(income)}</div>
+            <div class="space-y-1.5 min-w-0">
+              <div class="text-[12px] text-slate-500 font-medium leading-[1.5]">${escapeHtml(t(lang, 'monthlyIncomeLabel'))}</div>
+              <div class="text-[13.5px] sm:text-sm font-bold text-[#0d9488] tabular-nums leading-[1.5]">${escapeHtml(income)}</div>
             </div>
           </div>
 
-          <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs font-semibold">
-            <span class="text-slate-700 group-hover:text-[#0d9488] inline-flex items-center gap-1 transition-colors">
+          <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-[13px] font-semibold leading-[1.6]">
+            <span class="text-slate-700 group-hover:text-[#0d9488] inline-flex items-center gap-1.5 transition-colors">
               <span>${escapeHtml(actionLabel)}</span>
-              ${iconSvg('arrowRight', 'w-3.5 h-3.5')}
+              ${iconSvg('arrowRight', 'w-3.5 h-3.5 shrink-0')}
             </span>
             ${
               isCompleted
@@ -793,9 +793,9 @@ function renderComingSoonCard(course, state) {
   return `
     <article
       data-open-course="${escapeHtml(course.id)}"
-      class="group ${CARD_SURFACE} overflow-hidden hover:border-slate-300 transition-all cursor-pointer flex flex-col"
+      class="group ${CARD_SURFACE} hover:border-slate-300 transition-all cursor-pointer flex flex-col"
     >
-      <div class="aspect-video w-full bg-slate-100 overflow-hidden">
+      <div class="aspect-video w-full rounded-t-2xl bg-slate-100 overflow-hidden">
         <img
           src="${escapeHtml(thumb)}"
           alt="${escapeHtml(title)}"
@@ -806,21 +806,21 @@ function renderComingSoonCard(course, state) {
         />
       </div>
 
-      <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-        <div class="space-y-2.5">
-          <div class="flex items-center gap-2 text-xs leading-none">
+      <div class="p-5 sm:p-6 pb-6 flex-1 flex flex-col justify-between gap-3">
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-[1.6]">
             <span class="font-bold text-amber-700">${escapeHtml(t(lang, 'comingSoonBadge'))}</span>
             ${
               categoryLabel
                 ? `<span class="text-slate-300" aria-hidden="true">·</span>
-                   <span class="text-slate-500 font-medium truncate">${escapeHtml(categoryLabel)}</span>`
+                   <span class="text-slate-500 font-medium">${escapeHtml(categoryLabel)}</span>`
                 : ''
             }
           </div>
-          <h3 class="text-[16px] font-bold text-slate-900 leading-[1.5]">
+          <h3 class="text-[16px] font-bold text-slate-900 leading-[1.55] break-words">
             ${escapeHtml(title)}
           </h3>
-          <p class="text-xs text-slate-500 leading-[1.6]">${escapeHtml(altTitle)}</p>
+          <p class="text-xs text-slate-500 leading-[1.7] break-words">${escapeHtml(altTitle)}</p>
         </div>
       </div>
     </article>
@@ -877,8 +877,8 @@ export function renderCourseDetail(course, state) {
       </div>
 
       <!-- Block 1: Course Header & Summary Card -->
-      <article class="${CARD_SURFACE} overflow-hidden min-w-0">
-        <div class="aspect-video w-full bg-slate-100">
+      <article class="${CARD_SURFACE} min-w-0">
+        <div class="aspect-video w-full rounded-t-2xl bg-slate-100 overflow-hidden">
           <img
             src="${escapeHtml(thumb)}"
             alt="${escapeHtml(title)}"
@@ -888,8 +888,8 @@ export function renderCourseDetail(course, state) {
           />
         </div>
 
-        <div class="p-5 sm:p-7 space-y-4 min-w-0">
-          <div class="flex flex-wrap items-center gap-2 text-xs leading-none">
+        <div class="p-6 sm:p-8 space-y-5 min-w-0">
+          <div class="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs leading-[1.6]">
             <span class="font-bold ${statusMetaColor}">${escapeHtml(statusMeta)}</span>
             ${
               categoryLabel
@@ -899,20 +899,20 @@ export function renderCourseDetail(course, state) {
             }
           </div>
 
-          <h1 class="text-[21px] sm:text-[28px] font-bold text-slate-900 leading-[1.45] break-words" style="text-wrap: balance;">
+          <h1 class="text-[21px] sm:text-[28px] font-bold text-slate-900 leading-[1.48] break-words" style="text-wrap: balance;">
             ${escapeHtml(title)}
           </h1>
 
           ${
             status !== 'coming_soon'
               ? `<div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-100 tabular-nums">
-                  <div class="space-y-1">
-                    <span class="text-xs text-slate-500 block font-medium">${escapeHtml(t(lang, 'initialCostLabel'))}</span>
-                    <span class="text-[15px] sm:text-base font-bold text-slate-900">${escapeHtml(cost)}</span>
+                  <div class="space-y-1.5">
+                    <span class="text-xs text-slate-500 block font-medium leading-[1.5]">${escapeHtml(t(lang, 'initialCostLabel'))}</span>
+                    <span class="text-[15px] sm:text-base font-bold text-slate-900 leading-[1.5]">${escapeHtml(cost)}</span>
                   </div>
-                  <div class="space-y-1">
-                    <span class="text-xs text-slate-500 block font-medium">${escapeHtml(t(lang, 'monthlyIncomeLabel'))}</span>
-                    <span class="text-[15px] sm:text-base font-bold text-[#0d9488]">${escapeHtml(income)}</span>
+                  <div class="space-y-1.5">
+                    <span class="text-xs text-slate-500 block font-medium leading-[1.5]">${escapeHtml(t(lang, 'monthlyIncomeLabel'))}</span>
+                    <span class="text-[15px] sm:text-base font-bold text-[#0d9488] leading-[1.5]">${escapeHtml(income)}</span>
                   </div>
                 </div>`
               : ''

@@ -141,8 +141,8 @@ function renderSectionBlocks(bodyLines) {
         closeList();
         const listStyle =
           nextTag === 'ol'
-            ? 'list-decimal pl-5 space-y-3 text-[15.5px] leading-[1.88] text-slate-700'
-            : 'list-disc pl-5 space-y-3 text-[15.5px] leading-[1.88] text-slate-700';
+            ? 'list-decimal pl-5 space-y-3.5 text-[15.5px] leading-[1.92] text-slate-700'
+            : 'list-disc pl-5 space-y-3.5 text-[15.5px] leading-[1.92] text-slate-700';
         html += `<${nextTag} class="${listStyle}">`;
         inList = true;
         listTag = nextTag;
@@ -151,7 +151,7 @@ function renderSectionBlocks(bodyLines) {
       html += `<li class="pl-1">${formatInlineMarkdown(itemText)}</li>`;
     } else {
       closeList();
-      html += `<p class="text-[15.5px] leading-[1.92] text-slate-700">${formatInlineMarkdown(line)}</p>`;
+      html += `<p class="text-[15.5px] leading-[1.95] text-slate-700">${formatInlineMarkdown(line)}</p>`;
     }
   }
 
@@ -185,21 +185,21 @@ function renderLegacyMarkdownLesson(rawText, lang, segmented = false) {
   if (sections.length === 0) {
     const emptyMsg = `<p class="text-[15px] text-slate-600">${lang === 'si' ? 'පාඩම් අන්තර්ගතය සූදානම් වෙමින් පවතී.' : 'Lesson guide content is ready.'}</p>`;
     return segmented
-      ? `<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 sm:p-7">${emptyMsg}</div>`
+      ? `<div class="bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)] p-6 sm:p-8">${emptyMsg}</div>`
       : emptyMsg;
   }
 
   if (segmented) {
     return `
-      <div class="space-y-4">
+      <div class="space-y-5 sm:space-y-6">
         ${sections
           .map((sec) => {
             const bodyHtml = renderSectionBlocks(sec.lines);
             return `
-              <section class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 sm:p-7 space-y-4">
+              <section class="bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)] p-6 sm:p-8 space-y-5">
                 ${
                   sec.heading
-                    ? `<h2 class="text-[17px] sm:text-[19px] font-bold text-slate-900 leading-[1.5] pb-3.5 border-b border-slate-100">
+                    ? `<h2 class="text-[17.5px] sm:text-[19px] font-bold text-slate-900 leading-[1.52] pb-4 border-b border-slate-100">
                          ${formatInlineMarkdown(sec.heading)}
                        </h2>`
                     : ''
@@ -222,15 +222,15 @@ function renderLegacyMarkdownLesson(rawText, lang, segmented = false) {
         .map((sec, idx) => {
           const bodyHtml = renderSectionBlocks(sec.lines);
           return `
-            <div class="${idx === 0 ? 'pb-5' : 'py-5'} space-y-3">
+            <div class="${idx === 0 ? 'pb-5' : 'py-5'} space-y-3.5">
               ${
                 sec.heading
-                  ? `<h3 class="text-base sm:text-lg font-bold text-slate-900 leading-[1.5]">
+                  ? `<h3 class="text-base sm:text-lg font-bold text-slate-900 leading-[1.52]">
                        ${formatInlineMarkdown(sec.heading)}
                      </h3>`
                   : ''
               }
-              <div class="space-y-3">
+              <div class="space-y-3.5">
                 ${bodyHtml}
               </div>
             </div>
@@ -251,7 +251,7 @@ export function renderLessonContent(rawText, lang = 'si', options = {}) {
   if (!trimmed) {
     const fallback = `<p class="text-[15px] text-slate-600">${lang === 'si' ? 'පාඩම් අන්තර්ගතය සූදානම් වෙමින් පවතී.' : 'Lesson guide content is ready.'}</p>`;
     return segmented
-      ? `<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 sm:p-7">${fallback}</div>`
+      ? `<div class="bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)] p-6 sm:p-8">${fallback}</div>`
       : fallback;
   }
 
@@ -260,12 +260,12 @@ export function renderLessonContent(rawText, lang = 'si', options = {}) {
     if (!cleanHtml.trim()) {
       const fallback = `<p class="text-[15px] text-slate-600">${lang === 'si' ? 'පාඩම් අන්තර්ගතය සූදානම් වෙමින් පවතී.' : 'Lesson guide content is ready.'}</p>`;
       return segmented
-        ? `<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 sm:p-7">${fallback}</div>`
+        ? `<div class="bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)] p-6 sm:p-8">${fallback}</div>`
         : fallback;
     }
     const inner = `<div class="lesson-html-content">${cleanHtml}</div>`;
     return segmented
-      ? `<div class="bg-white rounded-2xl border border-slate-200/80 shadow-[0_1px_2px_rgba(15,23,42,0.03)] p-5 sm:p-8">${inner}</div>`
+      ? `<div class="bg-white rounded-2xl border border-slate-200/95 shadow-[0_2px_8px_rgba(15,23,42,0.05)] p-6 sm:p-8">${inner}</div>`
       : inner;
   }
 
